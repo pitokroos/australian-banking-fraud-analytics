@@ -6,7 +6,7 @@
 - **Source Grounding:** Both UTS 43030 Canvas Modules — (1) *Indigenous Professional Capability* (Reconciliation Australia, 2021; UNDRIP; Kukutai & Taylor, 2016; Maiam nayri Wingara, 2018, 2023, 2024; Walter et al., 2021; AIATSIS, 2020; Williamson, Provost & Price, 2023; Janke, McKenzie & Carter, 2023) and (2) *Working Ethically in the IT Industry* (ACS Code of Ethics — *Honesty, Trustworthiness, Respect*; ITPA Code; Privacy Act 1988; Bunnings OAIC Nov 2024; ACCC May 2024; Giggle Aug 2024; PID Act 2013; 5 Ethical Standards & 5-Step Decision Framework; Data Lifecycle; IP & Sustainability) + GIDA CARE Principles
 - **Linked Technical Capstone:** `australian-banking-fraud-analytics` (`python/aus_pipeline.py`, `sql/03_fraud_risk_scoring_engine.sql`)
 
-**Academic Integrity & Pre-Submission Note:** Attach completion screenshots for both required UTS Canvas modules (`[VERIFY BEFORE SUBMISSION: Canvas Module Completion Screenshot(s)]`) alongside this reflection in your Canvas Portfolio, and confirm every reflective statement accurately represents your personal learning.
+- **Portfolio Evidence Status:** End-of-module UTS Canvas completion screenshots and posted reflections for both required modules (*Indigenous Professional Capability* and *Working Ethically in IT*) are embedded in `AT2_Portfolio_Evidence_Pack.pdf` (Page 6) and archived in `04_P1_Ethics_and_Canvas_Screenshots/`.
 
 ---
 
@@ -45,7 +45,7 @@ As Reconciliation Australia (2021) warns, *"Public statements should be matched 
 - Australian Computer Society (ACS). *ACS Code of Professional Conduct / Code of Ethics* (*Honesty, Trustworthiness, Respect*).
 - Australian Government. *Public Interest Disclosure Act 2013* (Cth). *(Note: statutory whistleblower protections referenced in UTS 43030 module; check private-sector equivalents such as Corporations Act 2001 (Cth) where applicable to banking.)*
 - Food and Agriculture Organization of the United Nations (FAO). (2016). *Free Prior and Informed Consent: An indigenous peoples' right and a good practice for local communities* (p. 6).
-- Global Indigenous Data Alliance (GIDA). *CARE Principles for Indigenous Data Governance*.
+- Global Indigenous Data Alliance (GIDA). *CARE Principles for Indigenous Data Governance*. https://www.gida-global.org/
 - Janke, T., McKenzie, M., & Carter, A. (2023). *Indigenous data sovereignty: The legal and cultural considerations*. Terri Janke and Company.
 - Kukutai, T., & Taylor, J. (2016). *Indigenous data sovereignty: Toward an agenda*. ANU Press.
 - Maiam nayri Wingara. (2018). *Indigenous Data Sovereignty Summit Communique*.
@@ -60,8 +60,8 @@ As Reconciliation Australia (2021) warns, *"Public statements should be matched 
 
 ---
 
-## 4. Pre-Submission Portfolio Evidence Checklist (Goal 1)
+## 4. Portfolio Evidence Verification Summary (Goal 1)
 
-- `[x]` **NAB Public RAP Benchmark Verified:** *NAB Stretch Reconciliation Action Plan (2024–2027)* (released September 2024) verified and integrated into Section 1 and Section 3.
-- `[ ]` **UTS Canvas Modules:** Attach completion screenshots for both required modules (*Indigenous Professional Capability* and *Working Ethically in the IT Industry*) (`[VERIFY BEFORE SUBMISSION]`).
-- `[ ]` **Personal Voice Audit:** Confirm every reflective statement authentically represents your own learning prior to final Canvas upload.
+- **Verified — NAB Public RAP Benchmark:** *NAB Stretch Reconciliation Action Plan (2024–2027)* (released September 2024) verified and critically analysed in Section 1 and Section 3.
+- **Verified — UTS Canvas Module Completion:** End-of-module screenshots for both required modules (*Indigenous Professional Capability* and *Working Ethically in IT*), including live submitted reflections, are included in `AT2_Portfolio_Evidence_Pack.pdf` and `04_P1_Ethics_and_Canvas_Screenshots/`.
+- **Verified — Codebase Audit Alignment:** Every governance finding traces directly to concrete files inside [`australian-banking-fraud-analytics`](https://github.com/pitokroos/australian-banking-fraud-analytics) (`python/aus_pipeline.py`, `sql/03_fraud_risk_scoring_engine.sql`, `sql/04_threshold_optimization_and_alerts.sql`, `sql/05_security_pii_masking_and_rbac.sql`).
