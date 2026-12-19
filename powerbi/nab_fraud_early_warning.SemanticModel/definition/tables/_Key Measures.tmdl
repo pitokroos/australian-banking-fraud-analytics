@@ -1,0 +1,438 @@
+/// Holder table for all DAX measures
+table '_Key Measures'
+	lineageTag: 0709ce61-c9cd-4197-a1b2-82321316e5d7
+
+	measure 'Total Transactions' = COUNTROWS ( fact_transactions )
+		formatString: #,0
+		displayFolder: 1 Executive
+		lineageTag: 5b5b5de2-6b2f-4f3d-953e-470f0678d0c2
+
+	measure 'Total Transaction Volume ($)' = SUM ( fact_transactions[amount] )
+		formatString: $#,0.00
+		displayFolder: 1 Executive
+		lineageTag: 32b541fa-69ed-4349-8f56-33cf1825d250
+
+	measure 'Total Alerts' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( COUNTROWS ( fact_fraud_alerts ), fact_fraud_alerts[risk_score] >= T )
+		formatString: #,0
+		displayFolder: 1 Executive
+		lineageTag: a36beaae-de85-4ae0-9b1b-6e9f5d5f7c2d
+
+	measure 'Total Actual Fraud TX (Ground Truth)' = CALCULATE ( COUNTROWS ( fact_transactions ), fact_transactions[is_fraud_actual] = 1, CROSSFILTER ( fact_transactions[transaction_id], fact_fraud_alerts[transaction_id], None ) )
+		formatString: #,0
+		displayFolder: 1 Executive
+		lineageTag: 73e4f700-feee-470d-9d13-1c94c9a1a7bf
+
+	measure 'Total Actual Fraud Incidents (Ground Truth)' = CALCULATE ( DISTINCTCOUNT ( fact_transactions[account_id] ), fact_transactions[is_fraud_actual] = 1, CROSSFILTER ( fact_transactions[transaction_id], fact_fraud_alerts[transaction_id], None ) )
+		formatString: #,0
+		displayFolder: 1 Executive
+		lineageTag: 49fd5568-4455-4e2d-9b10-36b7dd31585c
+
+	measure 'Total Fraud Exposure ($)' = CALCULATE ( SUM ( fact_transactions[amount] ), fact_transactions[is_fraud_actual] = 1, CROSSFILTER ( fact_transactions[transaction_id], fact_fraud_alerts[transaction_id], None ) )
+		formatString: $#,0.00
+		displayFolder: 1 Executive
+		lineageTag: facbc42f-bb88-4308-89cd-728c6c1d2b20
+
+	measure 'Prevented Fraud Loss ($)' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( SUM ( fact_fraud_alerts[amount] ), fact_fraud_alerts[is_confirmed_fraud] = 1, fact_fraud_alerts[risk_score] >= T )
+		formatString: $#,0.00
+		displayFolder: 1 Executive
+		lineageTag: 51661da6-3594-4650-acbe-68586c72d180
+
+	measure 'Missed Fraud Loss ($)' = MAX ( 0, [Total Fraud Exposure ($)] - [Prevented Fraud Loss ($)] )
+		formatString: $#,0.00
+		displayFolder: 1 Executive
+		lineageTag: 66204289-1707-4294-9656-217a4a17d93c
+
+	measure 'Fraud Value Capture Rate (%)' = DIVIDE ( [Prevented Fraud Loss ($)], [Total Fraud Exposure ($)], 0 )
+		formatString: 0.00%
+		displayFolder: 1 Executive
+		lineageTag: dee5ef8d-a6bd-4088-aa33-3b9ebbe8b0fb
+
+	measure 'Open Fraud Exposure in Queue ($)' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( SUM ( fact_fraud_alerts[amount] ), fact_fraud_alerts[is_confirmed_fraud] = 1, fact_fraud_alerts[investigation_status] IN { "OPEN_BACKLOG", "IN_PROGRESS" }, fact_fraud_alerts[risk_score] >= T )
+		formatString: $#,0.00
+		displayFolder: 1 Executive
+		lineageTag: 768ff620-9668-424c-9a48-11caabe0c172
+
+	measure 'Confirmed Fraud TX' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( COUNTROWS ( fact_fraud_alerts ), fact_fraud_alerts[is_confirmed_fraud] = 1, fact_fraud_alerts[risk_score] >= T )
+		formatString: #,0
+		displayFolder: 2 Detection Quality
+		lineageTag: c015ed86-5592-4d97-8f38-ab524ed3234e
+
+	measure 'Captured Fraud Incidents' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( DISTINCTCOUNT ( fact_fraud_alerts[account_id] ), fact_fraud_alerts[is_confirmed_fraud] = 1, fact_fraud_alerts[risk_score] >= T )
+		formatString: #,0
+		displayFolder: 2 Detection Quality
+		lineageTag: 68c3af52-415d-4213-9665-a31266e7b5fd
+
+	measure 'False Positive Alerts' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( COUNTROWS ( fact_fraud_alerts ), fact_fraud_alerts[is_confirmed_fraud] = 0, fact_fraud_alerts[risk_score] >= T ) + 0
+		formatString: #,0
+		displayFolder: 2 Detection Quality
+		lineageTag: b4bc6f94-77d9-42d4-a23f-1af3bbb4fd49
+
+	measure 'TX Detection Rate (Recall %)' = DIVIDE ( [Confirmed Fraud TX], [Total Actual Fraud TX (Ground Truth)], 0 )
+		formatString: 0.00%
+		displayFolder: 2 Detection Quality
+		lineageTag: f2ea1dda-9f67-4a75-8d69-81343b5e63df
+
+	measure 'Incident Detection Rate (Recall %)' = DIVIDE ( [Captured Fraud Incidents], [Total Actual Fraud Incidents (Ground Truth)], 0 )
+		formatString: 0.00%
+		displayFolder: 2 Detection Quality
+		lineageTag: 42e9a34c-65f3-4e32-87c6-50a69f2fb6e1
+
+	measure 'False Positive Rate (%)' = DIVIDE ( [False Positive Alerts], [Total Alerts], 0 ) + 0
+		formatString: 0.00%
+		displayFolder: 2 Detection Quality
+		lineageTag: a36fc10b-43b0-4f45-b34a-11076212e720
+
+	measure 'Alert Precision (%)' = DIVIDE ( [Confirmed Fraud TX], [Total Alerts], 0 )
+		formatString: 0.00%
+		displayFolder: 2 Detection Quality
+		lineageTag: 46000e2b-0866-4c6d-b691-3a6deed65cd2
+
+	measure 'Avg Risk Score' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( AVERAGE ( fact_fraud_alerts[risk_score] ), fact_fraud_alerts[risk_score] >= T )
+		formatString: 0.0
+		displayFolder: 2 Detection Quality
+		lineageTag: 3042407f-c763-4f51-b883-e5fa2959bea5
+
+	measure 'Benchmark - Flagged Amount ($)' = IF ( HASONEVALUE ( fact_fraud_alerts[alert_id] ), SUM ( fact_fraud_alerts[amount] ), AVERAGE ( fact_fraud_alerts[amount] ) )
+		formatString: $#,0.00
+		displayFolder: 3 Forensic
+		lineageTag: 98f747cb-1061-4ed4-b9bf-d4f8b30a6708
+
+	measure 'Benchmark - Historical Legit Avg ($)' =
+			VAR SelectedAccounts = VALUES ( fact_fraud_alerts[account_id] )
+			RETURN
+			CALCULATE ( AVERAGE ( fact_transactions[amount] ), REMOVEFILTERS ( fact_fraud_alerts ), REMOVEFILTERS ( dim_date ), TREATAS ( SelectedAccounts, fact_transactions[account_id] ), fact_transactions[is_fraud_actual] = 0, fact_transactions[fraud_scenario] = "LEGIT_NORMAL" )
+		formatString: $#,0.00
+		displayFolder: 3 Forensic
+		lineageTag: a934c013-ec9c-4b97-8b3f-f73747d80cf2
+
+	measure 'Benchmark - Historical Legit Max ($)' =
+			VAR SelectedAccounts = VALUES ( fact_fraud_alerts[account_id] )
+			RETURN
+			CALCULATE ( MAX ( fact_transactions[amount] ), REMOVEFILTERS ( fact_fraud_alerts ), REMOVEFILTERS ( dim_date ), TREATAS ( SelectedAccounts, fact_transactions[account_id] ), fact_transactions[is_fraud_actual] = 0, fact_transactions[fraud_scenario] = "LEGIT_NORMAL" )
+		formatString: $#,0.00
+		displayFolder: 3 Forensic
+		lineageTag: b44bbda5-45a7-4067-8cda-0dc4023ac854
+
+	measure 'Amount vs Baseline Multiple' =
+			VAR FlaggedAmt = [Benchmark - Flagged Amount ($)]
+			VAR BaseAvg = [Benchmark - Historical Legit Avg ($)]
+			VAR Multiple = DIVIDE ( FlaggedAmt, BaseAvg, 0 )
+			RETURN
+			IF ( HASONEVALUE ( fact_fraud_alerts[alert_id] ), FORMAT ( Multiple, "0.0" ) & "x Baseline", "Select an Alert" )
+		displayFolder: 3 Forensic
+		lineageTag: 2cb21222-b6e8-4ab6-accd-973d2ac90198
+
+	measure 'AUSTRAC SMR Dossier Summary' = IF ( HASONEVALUE ( fact_fraud_alerts[alert_id] ), "Alert " & SELECTEDVALUE ( fact_fraud_alerts[alert_id] ) & " | Account: " & SELECTEDVALUE ( fact_fraud_alerts[account_id] ) & " | Tier: " & SELECTEDVALUE ( fact_fraud_alerts[risk_tier] ) & " (Score: " & SELECTEDVALUE ( fact_fraud_alerts[risk_score] ) & "/100)" & " | Channel: " & SELECTEDVALUE ( fact_fraud_alerts[channel] ) & " | Evidence: " & SELECTEDVALUE ( fact_fraud_alerts[triggered_rules] ), "Click any row in the Priority Alert Queue to inspect forensic evidence and AUSTRAC SMR justification." )
+		displayFolder: 3 Forensic
+		lineageTag: 8f5a286b-9a4d-42e4-b398-0af026654340
+
+	measure 'Confirmed Fraud TX (LM)' = CALCULATE ( [Confirmed Fraud TX], DATEADD ( dim_date[full_date], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 4 Temporal
+		lineageTag: abad9a63-1ae9-400a-a890-8ed420973e1d
+
+	measure 'Fraud TX MoM Growth (%)' =
+			VAR AugTX = CALCULATE ( [Confirmed Fraud TX], dim_date[month_num] = 8 )
+			VAR SepTX = CALCULATE ( [Confirmed Fraud TX], dim_date[month_num] = 9 )
+			RETURN
+			DIVIDE ( SepTX - AugTX, AugTX, 0 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4 Temporal
+		lineageTag: 18a58e9f-e442-40db-91d3-3a1abb96fca0
+
+	measure 'Instant Payment Rail Fraud Share (%)' =
+			VAR InstantRailFraudAmt = CALCULATE ( [Prevented Fraud Loss ($)], fact_fraud_alerts[channel] IN { "Osko", "PayID" } )
+			RETURN
+			DIVIDE ( InstantRailFraudAmt, [Prevented Fraud Loss ($)], 0 )
+		formatString: 0.0%
+		displayFolder: 4 Temporal
+		lineageTag: 741ac628-61ec-4468-a7ec-ffb1183f0b84
+
+	measure 'Untrusted Device Alert Share (%)' =
+			VAR UntrustedAlerts = CALCULATE ( [Total Alerts], dim_device[is_trusted_device] = 0 )
+			RETURN
+			DIVIDE ( UntrustedAlerts, [Total Alerts], 0 )
+		formatString: 0.0%
+		displayFolder: 4 Temporal
+		lineageTag: f3cd42aa-566f-4d20-a82a-81c91a8850ea
+
+	measure 'Odd-Hour Attack Share (%)' =
+			VAR OddHourAlerts = CALCULATE ( [Total Alerts], FILTER ( fact_fraud_alerts, CONTAINSSTRING ( fact_fraud_alerts[triggered_rules], "R05:Odd_Hour" ) ) )
+			RETURN
+			DIVIDE ( OddHourAlerts, [Total Alerts], 0 )
+		formatString: 0.0%
+		displayFolder: 4 Temporal
+		lineageTag: 7c057d97-c6d1-44bf-bb84-edd60adb650e
+
+	measure 'Active Backlog Alerts' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( COUNTROWS ( fact_fraud_alerts ), fact_fraud_alerts[investigation_status] IN { "OPEN_BACKLOG", "IN_PROGRESS" }, fact_fraud_alerts[risk_score] >= T )
+		formatString: #,0
+		displayFolder: 5 Operations
+		lineageTag: 2ff5faaf-d65b-416d-8d1b-fe2be64d21fe
+
+	measure 'Alerts Investigated' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( COUNTROWS ( fact_fraud_alerts ), fact_fraud_alerts[investigation_status] IN { "RESOLVED_CONFIRMED", "RESOLVED_FALSE_POSITIVE" }, fact_fraud_alerts[risk_score] >= T )
+		formatString: #,0
+		displayFolder: 5 Operations
+		lineageTag: 26816ae6-0e33-4d8d-b782-55d31b53eeae
+
+	measure 'Backlog Rate (%)' = DIVIDE ( [Active Backlog Alerts], [Total Alerts], 0 )
+		formatString: 0.0%
+		displayFolder: 5 Operations
+		lineageTag: 422e6080-08fa-43d7-8017-8fe054c0453c
+
+	measure 'Avg Handling Time (Mins)' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( AVERAGE ( fact_fraud_alerts[actual_handling_minutes] ), fact_fraud_alerts[risk_score] >= T )
+		formatString: 0.0
+		displayFolder: 5 Operations
+		lineageTag: cfe22b2f-d06d-4ee1-ac90-db3ca3b7760a
+
+	measure 'SLA Breached Cases' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( SUM ( fact_fraud_alerts[sla_breach_flag] ), fact_fraud_alerts[risk_score] >= T )
+		formatString: #,0
+		displayFolder: 5 Operations
+		lineageTag: d4f1a72b-d605-42dd-a251-30e61af84de2
+
+	measure 'SLA Breach Rate (%)' = DIVIDE ( [SLA Breached Cases], [Alerts Investigated], 0 )
+		formatString: 0.0%
+		displayFolder: 5 Operations
+		lineageTag: 684d592c-97e1-48d7-bbde-92a3d0568e9f
+
+	measure 'SLA Compliance Rate (%)' = 1 - [SLA Breach Rate (%)]
+		formatString: 0.0%
+		displayFolder: 5 Operations
+		lineageTag: 62fe3eac-767d-4771-98b1-493f848b2a7e
+
+	measure 'Target Recovery Days Value' = SELECTEDVALUE ( 'Target Recovery Days'[Target Recovery Days], 3 )
+		formatString: 0
+		displayFolder: 5 Operations
+		lineageTag: 9d0d4e60-a39e-4c77-ab98-baa599942a6e
+
+	measure 'Target AHT Mins Value' = SELECTEDVALUE ( 'Target AHT Mins'[Target AHT Mins], 90 )
+		formatString: 0
+		displayFolder: 5 Operations
+		lineageTag: 5c491032-096b-4c86-b80c-04afdfc0a61f
+
+	measure 'Dynamic FTE Required to Clear Backlog' =
+			VAR BacklogCount = [Active Backlog Alerts]
+			VAR AvgMinsPerCase = COALESCE ( SELECTEDVALUE ( 'Target AHT Mins'[Target AHT Mins], [Avg Handling Time (Mins)] ), 90 )
+			VAR RecoveryDays = COALESCE ( SELECTEDVALUE ( 'Target Recovery Days'[Target Recovery Days] ), 3 )
+			VAR TotalWorkMinsNeeded = BacklogCount * AvgMinsPerCase
+			VAR AvailableMinsPerFTE = RecoveryDays * 7.6 * 60
+			RETURN
+			ROUNDUP ( DIVIDE ( TotalWorkMinsNeeded, AvailableMinsPerFTE, 0 ), 1 )
+		formatString: 0.0
+		displayFolder: 5 Operations
+		lineageTag: fd21cff9-e9bd-4ffc-9a4f-5863454783bc
+
+	measure 'UI Color - SLA Status' = SWITCH ( TRUE (), [SLA Breach Rate (%)] > 0.20, "#C8102E", [SLA Breach Rate (%)] > 0.10, "#D97706", "#0D9488" )
+		displayFolder: 6 UI
+		lineageTag: 57fcaed5-870a-4bbd-9622-0deb14fb7621
+
+	measure 'UI Dynamic Filter Banner' = "Active Policy: Score >= " & [Alert Threshold Value] & " | Alerts: " & FORMAT ( [Total Alerts], "#,0" ) & " | Inc Recall: " & FORMAT ( [Incident Detection Rate (Recall %)], "0.0%" ) & " | TX Recall: " & FORMAT ( [TX Detection Rate (Recall %)], "0.0%" ) & " | Net Loss: " & FORMAT ( [Net Uncaptured Loss Rate (bps)], "0.0" ) & " bps"
+		displayFolder: 6 UI
+		lineageTag: dd0e8c7e-5956-492c-828d-dc852e134d9c
+
+	measure 'Alert Threshold Value' = SELECTEDVALUE ( 'Alert Threshold'[Alert Threshold], 60 )
+		formatString: 0
+		displayFolder: 0 Policy
+		lineageTag: adb0a6cc-78c5-4875-8a58-6d4a5bfb4ea9
+
+	measure 'Curve - Prevented Loss ($)' =
+			VAR T = SELECTEDVALUE ( 'Threshold Curve Axis'[Threshold], [Alert Threshold Value] )
+			RETURN
+			CALCULATE ( SUM ( fact_fraud_alerts[amount] ), fact_fraud_alerts[is_confirmed_fraud] = 1, fact_fraud_alerts[risk_score] >= T )
+		formatString: $#,0
+		displayFolder: 7 Threshold Curve
+		lineageTag: 573a66dd-fc31-446b-9a86-357a843ff1b2
+
+	measure 'Curve - TX Recall (%)' =
+			VAR T = SELECTEDVALUE ( 'Threshold Curve Axis'[Threshold], [Alert Threshold Value] )
+			VAR TP = CALCULATE ( COUNTROWS ( fact_fraud_alerts ), fact_fraud_alerts[is_confirmed_fraud] = 1, fact_fraud_alerts[risk_score] >= T )
+			RETURN
+			DIVIDE ( TP, [Total Actual Fraud TX (Ground Truth)], 0 )
+		formatString: 0.0%
+		displayFolder: 7 Threshold Curve
+		lineageTag: 5e04c6e7-d88c-4266-b4f3-aced79b1b99d
+
+	measure 'Curve - FPR (%)' =
+			VAR T = SELECTEDVALUE ( 'Threshold Curve Axis'[Threshold], [Alert Threshold Value] )
+			VAR FP = CALCULATE ( COUNTROWS ( fact_fraud_alerts ), fact_fraud_alerts[is_confirmed_fraud] = 0, fact_fraud_alerts[risk_score] >= T ) + 0
+			VAR AllAlerts = CALCULATE ( COUNTROWS ( fact_fraud_alerts ), fact_fraud_alerts[risk_score] >= T )
+			RETURN
+			DIVIDE ( FP, AllAlerts, 0 )
+		formatString: 0.0%
+		displayFolder: 7 Threshold Curve
+		lineageTag: 5a8cd633-5673-486b-be93-7c58ffad8f3c
+
+	measure 'Curve - Highlight Color' = IF ( SELECTEDVALUE ( 'Threshold Curve Axis'[Threshold] ) = [Alert Threshold Value], "#C8102E", "#B8BDC7" )
+		displayFolder: 7 Threshold Curve
+		lineageTag: 8cb6afa3-7c9e-4254-abd1-f7843d501e61
+
+	measure 'Forensic - Device Type' = IF ( HASONEVALUE ( fact_fraud_alerts[alert_id] ), COALESCE ( LOOKUPVALUE ( dim_device[device_type], dim_device[device_id], SELECTEDVALUE ( fact_transactions[device_id] ) ), "Not recorded" ), "Select an Alert" )
+		displayFolder: 3 Forensic
+		lineageTag: 513ebdaa-1192-488a-bbb8-98af7511b503
+
+	measure 'Forensic - Security Posture' = IF ( HASONEVALUE ( fact_fraud_alerts[alert_id] ), COALESCE ( LOOKUPVALUE ( dim_device[security_posture], dim_device[device_id], SELECTEDVALUE ( fact_transactions[device_id] ) ), "Not recorded" ), "Select an Alert" )
+		displayFolder: 3 Forensic
+		lineageTag: f4357c61-203b-4759-8624-1e4041245019
+
+	measure 'Forensic - Location' = IF ( HASONEVALUE ( fact_fraud_alerts[alert_id] ), COALESCE ( SELECTEDVALUE ( fact_transactions[location_city] ), "Not recorded" ), "Select an Alert" )
+		displayFolder: 3 Forensic
+		lineageTag: 57aa60b3-dd1a-411b-9e23-fe66512688bf
+
+	measure 'Share of TX Volume (%)' = DIVIDE ( [Total Transaction Volume ($)], CALCULATE ( [Total Transaction Volume ($)], ALLSELECTED ( dim_customer ) ), 0 )
+		formatString: 0.0%
+		displayFolder: 1 Executive
+		lineageTag: ea487c9f-4183-4160-b8f7-9faaf6c7aaa3
+
+	measure 'Share of Fraud Exposure (%)' = DIVIDE ( [Total Fraud Exposure ($)], CALCULATE ( [Total Fraud Exposure ($)], ALLSELECTED ( dim_customer ) ), 0 )
+		formatString: 0.0%
+		displayFolder: 1 Executive
+		lineageTag: 369a289a-a908-434f-a201-3931959ee2b6
+
+	measure 'Missed Fraud TX' = MAX ( 0, [Total Actual Fraud TX (Ground Truth)] - [Confirmed Fraud TX] )
+		formatString: #,0
+		displayFolder: 1 Executive
+		lineageTag: 11a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a60
+
+	measure 'Gross Fraud Loss Rate (bps)' = DIVIDE ( [Total Fraud Exposure ($)], [Total Transaction Volume ($)], 0 ) * 10000
+		formatString: #,0.0 "bps"
+		displayFolder: 1 Executive
+		lineageTag: 22a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a61
+
+	measure 'Net Uncaptured Loss Rate (bps)' = DIVIDE ( [Missed Fraud Loss ($)], [Total Transaction Volume ($)], 0 ) * 10000
+		formatString: #,0.0 "bps"
+		displayFolder: 1 Executive
+		lineageTag: 33a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a62
+
+	measure 'Fraud TX Monthly Trajectory' =
+			VAR JulTX = COALESCE ( CALCULATE ( [Confirmed Fraud TX], dim_date[month_num] = 7 ), 0 )
+			VAR AugTX = COALESCE ( CALCULATE ( [Confirmed Fraud TX], dim_date[month_num] = 8 ), 0 )
+			VAR SepTX = COALESCE ( CALCULATE ( [Confirmed Fraud TX], dim_date[month_num] = 9 ), 0 )
+			RETURN
+			"Jul " & JulTX & " → Aug " & AugTX & " → Sep " & SepTX
+		displayFolder: 4 Temporal
+		lineageTag: 44a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a63
+
+	measure 'Missed Fraud TX (Below Cutoff)' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( COUNTROWS ( fact_fraud_alerts ), fact_fraud_alerts[is_confirmed_fraud] = 1, fact_fraud_alerts[risk_score] < T ) + 0
+		formatString: #,0
+		displayFolder: 2 Detection Quality
+		lineageTag: 55a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a64
+
+	measure 'Missed Fraud Loss (Below Cutoff $)' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( SUM ( fact_fraud_alerts[amount] ), fact_fraud_alerts[is_confirmed_fraud] = 1, fact_fraud_alerts[risk_score] < T ) + 0
+		formatString: $#,0.00
+		displayFolder: 2 Detection Quality
+		lineageTag: 66a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a65
+
+	measure 'Total Fraud TX (Alert Scope)' = CALCULATE ( COUNTROWS ( fact_fraud_alerts ), fact_fraud_alerts[is_confirmed_fraud] = 1 )
+		formatString: #,0
+		displayFolder: 2 Detection Quality
+		lineageTag: 77a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a66
+
+	measure 'Total Fraud Loss (Alert Scope $)' = CALCULATE ( SUM ( fact_fraud_alerts[amount] ), fact_fraud_alerts[is_confirmed_fraud] = 1 )
+		formatString: $#,0.00
+		displayFolder: 2 Detection Quality
+		lineageTag: 88a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a67
+
+	measure 'SLA Compliant Cases' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( COUNTROWS ( fact_fraud_alerts ), fact_fraud_alerts[risk_score] >= T, fact_fraud_alerts[investigation_status] IN { "RESOLVED_CONFIRMED", "RESOLVED_FALSE_POSITIVE" }, fact_fraud_alerts[sla_breach_flag] = 0 ) + 0
+		formatString: #,0
+		displayFolder: 5 Operations
+		lineageTag: 99a2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a68
+
+	measure 'Suppressed Alerts (< Cutoff)' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			CALCULATE ( COUNTROWS ( fact_fraud_alerts ), ALL ( 'Alert Threshold' ), fact_fraud_alerts[risk_score] < T ) + 0
+		formatString: #,0
+		displayFolder: 3 Forensic
+		lineageTag: aaa2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a69
+
+	measure 'Investigator Policy Guardrail' = "Score >= " & [Alert Threshold Value] & " (" & FORMAT ( [Suppressed Alerts (< Cutoff)], "#,0" ) & " hidden)"
+		displayFolder: 6 UI
+		lineageTag: bbb2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a70
+
+	measure 'Same-Account Alert Count' =
+			VAR T = [Alert Threshold Value]
+			RETURN
+			IF ( HASONEVALUE ( fact_fraud_alerts[account_id] ), CALCULATE ( COUNTROWS ( fact_fraud_alerts ), ALLEXCEPT ( fact_fraud_alerts, fact_fraud_alerts[account_id] ), fact_fraud_alerts[risk_score] >= T ), BLANK () )
+		formatString: #,0
+		displayFolder: 3 Forensic
+		lineageTag: ccc2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a71
+
+	measure 'Top Risk Segment (bps)' =
+			VAR _SegTable = ADDCOLUMNS ( VALUES ( dim_customer[customer_segment] ), "@bps", [Gross Fraud Loss Rate (bps)] )
+			RETURN
+			MAXX ( TOPN ( 1, _SegTable, [@bps], DESC ), dim_customer[customer_segment] )
+		displayFolder: 1 Executive
+		lineageTag: ddd2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a72
+
+	measure 'Top Risk State ($)' =
+			VAR _StateTable = ADDCOLUMNS ( VALUES ( dim_customer[state] ), "@exp", [Total Fraud Exposure ($)] )
+			RETURN
+			MAXX ( TOPN ( 1, _StateTable, [@exp], DESC ), dim_customer[state] )
+		displayFolder: 1 Executive
+		lineageTag: eee2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a73
+
+	measure 'Star Schema Coverage Label' = FORMAT ( DISTINCTCOUNT ( dim_customer[customer_id] ), "#,0" ) & " cust · " & FORMAT ( COUNTROWS ( dim_device ), "#,0" ) & " dev"
+		displayFolder: 1 Executive
+		lineageTag: fff2b3c4-d5e6-4f78-9a0b-1c2d3e4f5a74
+
+	measure 'Curve - Missed Loss ($)' =
+			VAR T = SELECTEDVALUE ( 'Threshold Curve Axis'[Threshold], [Alert Threshold Value] )
+			VAR Prev = CALCULATE ( SUM ( fact_fraud_alerts[amount] ), fact_fraud_alerts[is_confirmed_fraud] = 1, fact_fraud_alerts[risk_score] >= T )
+			RETURN
+			MAX ( 0, [Total Fraud Exposure ($)] - Prev )
+		formatString: $#,0
+		displayFolder: 7 Threshold Curve
+		lineageTag: 0002b3c4-d5e6-4f78-9a0b-1c2d3e4f5a75
+
+	column Column1
+		isHidden
+		lineageTag: 02f7b260-a60d-43cf-b43e-299789f6debc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column1]
+
+	partition '_Key Measures' = calculated
+		mode: import
+		source = ROW ( "Column1", 1 )
+

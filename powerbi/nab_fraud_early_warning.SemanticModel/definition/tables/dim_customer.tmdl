@@ -1,0 +1,74 @@
+table dim_customer
+	lineageTag: 7b89c440-3fd2-4925-b10b-7bdf0519d359
+
+	column customer_id
+		dataType: string
+		lineageTag: cd65ed05-4575-489d-8b20-b0ec5e72f1f3
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: a312501f-1d1b-44b6-bfad-b0ac42d6ccbd
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: a78ed8e7-1523-43e9-b96e-a704291cbaa8
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_city
+		dataType: string
+		lineageTag: b133dc59-c43d-4070-b355-d8574bc643b1
+		summarizeBy: none
+		sourceColumn: home_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: a7d77747-1d07-443e-a08c-54bd06d518d3
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column kyc_status
+		dataType: string
+		lineageTag: bf123982-9668-4a0a-af47-e9464ebae8ca
+		summarizeBy: none
+		sourceColumn: kyc_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_profile
+		dataType: string
+		lineageTag: 2fb2f38a-16c8-46fe-8b4f-c5d1c4e5ccc3
+		summarizeBy: none
+		sourceColumn: risk_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\ThisPC\Downloads\australian-banking-fraud-analytics\data\processed\dim_customer.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_id", type text}, {"age_group", type text}, {"state", type text}, {"home_city", type text}, {"customer_segment", type text}, {"kyc_status", type text}, {"risk_profile", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

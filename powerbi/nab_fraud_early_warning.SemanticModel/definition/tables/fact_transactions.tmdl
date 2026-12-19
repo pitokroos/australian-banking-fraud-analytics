@@ -1,0 +1,121 @@
+table fact_transactions
+	lineageTag: 0edf1e8f-2b50-4085-8c31-174abf228e69
+
+	column transaction_id
+		dataType: string
+		lineageTag: c0a752a1-e8d6-4e38-985e-98623ee91976
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: string
+		lineageTag: 84029501-019d-4a00-80c4-61939929a9f8
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: adcd3217-10f1-42ad-b6f3-040f848962ad
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e73c4d1d-43dc-4753-a7f7-361a2d4a5913
+		summarizeBy: none
+		sourceColumn: transaction_time
+
+		variation Variation
+			isDefault
+			relationship: 546798b2-e500-49d5-8920-75af010d9f51
+			defaultHierarchy: LocalDateTable_bd533900-4857-4497-a835-2c58b3372400.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column direction
+		dataType: string
+		lineageTag: c11880b7-898e-47c4-b104-8a15068be312
+		summarizeBy: none
+		sourceColumn: direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 44baff30-e0e4-4912-8a02-aeaf9b199309
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column channel
+		dataType: string
+		lineageTag: 41977783-65f7-4e1e-9f26-d974765c2038
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_id
+		dataType: string
+		lineageTag: 6f66a4c9-0555-48f7-bb79-a4fa8559ccb4
+		summarizeBy: none
+		sourceColumn: device_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column merchant_id
+		dataType: string
+		lineageTag: 5b1f7deb-bf34-4827-a7e6-1ed82dbab3d4
+		summarizeBy: none
+		sourceColumn: merchant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_city
+		dataType: string
+		lineageTag: d8bc4c55-1043-495c-a47f-2e24e86a874f
+		summarizeBy: none
+		sourceColumn: location_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_fraud_actual
+		dataType: int64
+		formatString: 0
+		lineageTag: b9be0b56-b196-44bb-9f6e-155821ed4693
+		summarizeBy: sum
+		sourceColumn: is_fraud_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_scenario
+		dataType: string
+		lineageTag: 9560871e-b71e-4f86-8690-1f11496cdf58
+		summarizeBy: none
+		sourceColumn: fraud_scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_transactions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\ThisPC\Downloads\australian-banking-fraud-analytics\data\processed\fact_transactions.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"transaction_id", type text}, {"account_id", type text}, {"date_key", Int64.Type}, {"transaction_time", type datetime}, {"direction", type text}, {"amount", type number}, {"channel", type text}, {"device_id", type text}, {"merchant_id", type text}, {"location_city", type text}, {"is_fraud_actual", Int64.Type}, {"fraud_scenario", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

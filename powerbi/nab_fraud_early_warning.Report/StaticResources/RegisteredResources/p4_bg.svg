@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <style>
+      .font-ui { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .font-semi { font-family: "Segoe UI Semibold", "Segoe UI", sans-serif; font-weight: 600; }
+    </style>
+    <linearGradient id="sidebarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141820"/>
+      <stop offset="100%" stop-color="#1B212C"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1080" fill="#ECEFF4"/>
+  <rect x="0" y="0" width="208" height="1080" fill="url(#sidebarGrad)"/>
+  <line x1="208" y1="0" x2="208" y2="1080" stroke="#273040" stroke-width="1"/>
+
+  <!-- Brand Mark -->
+  <rect x="14" y="16" width="32" height="32" rx="7" fill="#C8102E"/>
+  <path d="M30 22 L32.2 27.6 L38 28 L33.5 31.8 L34.9 37.5 L30 34.4 L25.1 37.5 L26.5 31.8 L22 28 L27.8 27.6 Z" fill="#FFFFFF"/>
+  <text x="54" y="30" class="font-semi" font-size="13.5" fill="#FFFFFF">Fraud Early Warning</text>
+  <circle cx="58" cy="43" r="3.5" fill="#10B981"/>
+  <text x="66" y="47" class="font-ui" font-size="10.5" fill="#94A3B8">Risk &amp; AML · Q3 2026</text>
+  <line x1="14" y1="64" x2="194" y2="64" stroke="#273040" stroke-width="1"/>
+  <text x="16" y="84" class="font-semi" font-size="9.5" fill="#64748B" letter-spacing="0.8">WORKBOOK PAGES</text>
+
+  <!-- Optimal Policy Callout Card in Sidebar -->
+  <rect x="12" y="356" width="184" height="110" rx="8" fill="#0F131A" stroke="#273040" stroke-width="1"/>
+  <rect x="12" y="356" width="184" height="3" rx="1.5" fill="#C8102E"/>
+  <text x="22" y="378" class="font-semi" font-size="10" fill="#FCA5A5" letter-spacing="0.5">OPTIMAL POLICY (SSOT)</text>
+  <text x="22" y="399" class="font-semi" font-size="13" fill="#FFFFFF">Score ≥ 60 · 3d</text>
+  <text x="22" y="418" class="font-ui" font-size="10.5" fill="#CBD5E1">100% Acct Recall · 0% FPR</text>
+  <text x="22" y="435" class="font-ui" font-size="10.5" fill="#34D399">$735.0K saved · 2.3 FTE</text>
+  <text x="22" y="452" class="font-ui" font-size="10" fill="#94A3B8">Net loss: 64.5 bps</text>
+
+  <!-- Star Schema Footer -->
+  <line x1="14" y1="922" x2="194" y2="922" stroke="#273040" stroke-width="1"/>
+  <rect x="14" y="932" width="180" height="128" rx="8" fill="#11151C" stroke="#273040" stroke-width="1"/>
+  <text x="24" y="952" class="font-semi" font-size="11" fill="#E2E8F0">Star Schema Coverage</text>
+  <rect x="148" y="940" width="38" height="16" rx="4" fill="#C8102E"/>
+  <text x="155" y="951.5" class="font-semi" font-size="9.5" fill="#FFFFFF">Q3 26</text>
+  <text x="24" y="974" class="font-ui" font-size="10.5" fill="#94A3B8">fact_tx: 62,499 · 92d</text>
+  <text x="24" y="994" class="font-ui" font-size="10.5" fill="#94A3B8">dim_cust / acc: 1,000</text>
+  <text x="24" y="1014" class="font-ui" font-size="10.5" fill="#94A3B8">dim_dev / merch: 1,050 / 15</text>
+  <text x="24" y="1034" class="font-ui" font-size="10.5" fill="#FCA5A5">alerts: 184 · 61 incidents</text>
+
+  <!-- Top Header Bar -->
+  <rect x="208" y="0" width="1712" height="80" fill="#161B24"/>
+  <rect x="208" y="77" width="1712" height="3" fill="#C8102E"/>
+  <text x="232" y="48" class="font-semi" font-size="21" fill="#FFFFFF">Operations &amp; SLA</text>
+  <rect x="450" y="14" width="872" height="52" rx="8" fill="#202633" stroke="#313A4D" stroke-width="1"/>
+  <text x="1336" y="18" class="font-ui" font-size="10.5" fill="#94A3B8">State (AU)</text>
+  <text x="1480" y="18" class="font-ui" font-size="10.5" fill="#94A3B8">Segment</text>
+  <text x="1640" y="18" class="font-ui" font-size="10.5" fill="#CBD5E1">Risk score threshold (≥)</text>
+
+  <rect x="228" y="92" width="266" height="124" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="229" y="93" width="264" height="3.5" rx="2" fill="#1E2229"/>
+  <text x="244" y="114" class="font-semi" font-size="12" fill="#475569">Active backlog</text>
+  <text x="244" y="206" class="font-ui" font-size="10.5" fill="#64748B">Open + In progress alerts</text>
+  <rect x="509" y="92" width="266" height="124" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="510" y="93" width="264" height="3.5" rx="2" fill="#1E2229"/>
+  <text x="525" y="114" class="font-semi" font-size="12" fill="#475569">Alerts investigated</text>
+  <text x="525" y="206" class="font-ui" font-size="10.5" fill="#64748B">Resolved denominator</text>
+  <rect x="790" y="92" width="266" height="124" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="791" y="93" width="264" height="3.5" rx="2" fill="#1E2229"/>
+  <text x="806" y="114" class="font-semi" font-size="12" fill="#475569">Avg handling time (min)</text>
+  <text x="806" y="206" class="font-ui" font-size="10.5" fill="#64748B">Resolved cases only</text>
+  <rect x="1071" y="92" width="266" height="124" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1072" y="93" width="264" height="3.5" rx="2" fill="#C8102E"/>
+  <text x="1087" y="114" class="font-semi" font-size="12" fill="#475569">SLA breaches (count)</text>
+  <rect x="1259" y="101" width="64" height="18" rx="5" fill="#FEE2E2"/>
+  <text x="1267" y="113.5" class="font-semi" font-size="9.5" fill="#991B1B">ABSOLUTE</text>
+  <text x="1087" y="206" class="font-ui" font-size="10.5" fill="#64748B">56 CRIT · 4 HIGH · 0 MED</text>
+  <rect x="1352" y="92" width="266" height="124" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1353" y="93" width="264" height="3.5" rx="2" fill="#D97706"/>
+  <text x="1368" y="114" class="font-semi" font-size="12" fill="#475569">SLA breach rate</text>
+  <text x="1368" y="206" class="font-ui" font-size="10.5" fill="#64748B">Rises as denominator shrinks</text>
+  <rect x="1633" y="92" width="267" height="124" rx="10" fill="#F8FAFC" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1634" y="93" width="265" height="3.5" rx="2" fill="#0D9488"/>
+  <text x="1649" y="114" class="font-semi" font-size="12" fill="#475569">FTE needed (backlog)</text>
+  <text x="1649" y="206" class="font-ui" font-size="10.5" fill="#64748B">Dynamic recovery &amp; AHT</text>
+  <rect x="228" y="232" width="988" height="420" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="244" y="258" class="font-semi" font-size="15" fill="#1E2229">Where the backlog sits, by queue</text>
+  <text x="244" y="276" class="font-ui" font-size="11.5" fill="#64748B">Computed live across Priority Fraud Ops, AML/CTF Team, and General Scam Queue</text>
+  <rect x="1232" y="232" width="668" height="420" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="1248" y="258" class="font-semi" font-size="15" fill="#1E2229">SLA performance by risk tier: breached vs compliant</text>
+  <text x="1248" y="276" class="font-ui" font-size="11.5" fill="#64748B">CRITICAL (30m), HIGH (120m), MEDIUM (240m) · Proves denominator effect</text>
+  <rect x="1752" y="246" width="132" height="22" rx="6" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1"/>
+  <text x="1762" y="260.5" class="font-semi" font-size="10" fill="#92400E">DENOMINATOR WATCH</text>
+  <rect x="228" y="668" width="760" height="392" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="244" y="694" class="font-semi" font-size="15" fill="#1E2229">Workforce capacity simulator (What-if parameters)</text>
+  <text x="244" y="712" class="font-ui" font-size="11.5" fill="#64748B">Fair Work Australia standard: 7.6 hours (456 mins) per FTE per day · Select values below</text>
+  <text x="244" y="738" class="font-semi" font-size="12.5" fill="#1E2229">Target recovery days (1 – 10 days)</text>
+  <text x="244" y="866" class="font-semi" font-size="12.5" fill="#1E2229">Target average handling time (30 – 120 mins)</text>
+  <rect x="1004" y="668" width="896" height="392" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1004" y="674" width="4" height="380" rx="2" fill="#C8102E"/>
+  <text x="1024" y="694" class="font-semi" font-size="15" fill="#1E2229">Raising the threshold cuts workload, not the SLA bottleneck</text>
+  <text x="1024" y="712" class="font-ui" font-size="11.5" fill="#64748B">Comparing policy threshold &gt;= 25 vs threshold &gt;= 45 (PBIX) vs threshold &gt;= 60 (SSOT)</text>
+  <text x="1026" y="746" class="font-ui" font-size="13.5" fill="#4B5563">Moving the alert threshold from 25 to 60 reduces the staff needed to clear the backlog from 3.9 to 2.3 FTE</text>
+  <text x="1026" y="768" class="font-ui" font-size="13.5" fill="#4B5563">(at 3-day recovery and 90-minute handling time). Yet the SLA breach rate rises from 47.6% to 80.0%.</text>
+  <text x="1026" y="812" class="font-ui" font-size="13.5" fill="#4B5563">The breach count stays flat at 60 cases across 25 / 45 / 60: 56 CRITICAL (30m SLA), 4 HIGH (120m SLA),</text>
+  <text x="1026" y="834" class="font-ui" font-size="13.5" fill="#4B5563">and zero MEDIUM (240m SLA). Resolved cases fall from 126 → 100 → 75, shrinking the denominator.</text>
+  <rect x="1024" y="876" width="854" height="108" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="1040" y="904" class="font-semi" font-size="13" fill="#991B1B">Recommendation: Fewer alerts shorten General Scam Queue, not Priority Fraud Ops.</text>
+  <text x="1040" y="928" class="font-ui" font-size="12.5" fill="#1E2229">Clearing the 30-minute SLA bottleneck requires AI Copilot triage (cutting AHT from 90m toward 45m)</text>
+  <text x="1040" y="950" class="font-ui" font-size="12.5" fill="#1E2229">and dedicated fast-track playbooks for CRITICAL Osko/PayID velocity and mule attacks.</text>
+</svg>

@@ -1,0 +1,73 @@
+table dim_account
+	lineageTag: 5d84a270-5317-441c-b5b2-fd3e01b100f2
+
+	column account_id
+		dataType: string
+		lineageTag: 90a44519-2142-449c-84e8-a9560a8ee7f7
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 695dc37c-83ab-4bdb-975d-98b756cfb84f
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column bsb_number
+		dataType: string
+		lineageTag: 289b0b46-7135-4ed9-a952-5dad60660d6b
+		summarizeBy: none
+		sourceColumn: bsb_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_type
+		dataType: string
+		lineageTag: 61bce942-6850-4d81-b774-b59466259d3f
+		summarizeBy: none
+		sourceColumn: account_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5dd4b4e9-d564-4402-933b-8056918b8ade
+		summarizeBy: none
+		sourceColumn: open_date
+
+		variation Variation
+			isDefault
+			relationship: 5120054b-5cfd-487c-89b7-76f27782e469
+			defaultHierarchy: LocalDateTable_aba4dde9-d4e6-4154-b6f6-bda2534807be.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column opening_balance_aud
+		dataType: double
+		lineageTag: 06c7b33d-a178-47f5-82c1-22882d8666c3
+		summarizeBy: sum
+		sourceColumn: opening_balance_aud
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_account = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\ThisPC\Downloads\australian-banking-fraud-analytics\data\processed\dim_account.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"account_id", type text}, {"customer_id", type text}, {"bsb_number", type text}, {"account_type", type text}, {"open_date", type date}, {"opening_balance_aud", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

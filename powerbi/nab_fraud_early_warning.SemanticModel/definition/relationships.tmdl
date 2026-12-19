@@ -1,0 +1,46 @@
+relationship 5120054b-5cfd-487c-89b7-76f27782e469
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_account.open_date
+	toColumn: LocalDateTable_aba4dde9-d4e6-4154-b6f6-bda2534807be.Date
+
+relationship e90b1830-924c-4f6c-8884-b81edcb6b58d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.full_date
+	toColumn: LocalDateTable_0e022cad-194b-40b4-a66e-6736716e9b37.Date
+
+relationship 33be7dac-3007-4d38-894e-0e2b9f6fe6b8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_fraud_alerts.alert_time
+	toColumn: LocalDateTable_95ea7ccb-a846-4092-b5d1-f04d8b8ac00f.Date
+
+relationship 546798b2-e500-49d5-8920-75af010d9f51
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_transactions.transaction_time
+	toColumn: LocalDateTable_bd533900-4857-4497-a835-2c58b3372400.Date
+
+relationship a557c7a8-f4b5-b9d0-6280-46b0c4ee4c04
+	fromColumn: dim_account.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship 3986d8b3-1ceb-93ea-b1cf-065a9e61dd83
+	fromColumn: fact_transactions.account_id
+	toColumn: dim_account.account_id
+
+relationship 91e914cb-d950-6957-dcda-61cf57cd6f25
+	fromColumn: fact_transactions.date_key
+	toColumn: dim_date.date_key
+
+relationship cac618ad-861b-890c-1848-9694f6a7b0ba
+	fromColumn: fact_transactions.device_id
+	toColumn: dim_device.device_id
+
+relationship 88537356-244f-6bb9-de81-d9f8dd5ee02f
+	fromColumn: fact_transactions.merchant_id
+	toColumn: dim_merchant.merchant_id
+
+relationship 79d735a6-0c4a-493e-8923-3e67f6593b77
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_transactions.transaction_id
+	toColumn: fact_fraud_alerts.transaction_id
+

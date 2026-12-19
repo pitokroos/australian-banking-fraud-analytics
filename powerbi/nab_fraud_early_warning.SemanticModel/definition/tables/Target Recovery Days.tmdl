@@ -1,0 +1,12 @@
+table 'Target Recovery Days'
+	lineageTag: d2389bc2-d54f-4346-9a0a-645b859cef80
+
+	column 'Target Recovery Days'
+		lineageTag: 24aedce5-a7da-463d-9ba7-8548be0fcbd7
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Target Recovery Days' = calculated
+		mode: import
+		source = GENERATESERIES ( 1, 10, 1 )
+

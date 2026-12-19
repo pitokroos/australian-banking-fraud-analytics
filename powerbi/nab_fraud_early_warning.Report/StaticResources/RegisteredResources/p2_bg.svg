@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <style>
+      .font-ui { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .font-semi { font-family: "Segoe UI Semibold", "Segoe UI", sans-serif; font-weight: 600; }
+    </style>
+    <linearGradient id="sidebarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141820"/>
+      <stop offset="100%" stop-color="#1B212C"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1080" fill="#ECEFF4"/>
+  <rect x="0" y="0" width="208" height="1080" fill="url(#sidebarGrad)"/>
+  <line x1="208" y1="0" x2="208" y2="1080" stroke="#273040" stroke-width="1"/>
+
+  <!-- Brand Mark -->
+  <rect x="14" y="16" width="32" height="32" rx="7" fill="#C8102E"/>
+  <path d="M30 22 L32.2 27.6 L38 28 L33.5 31.8 L34.9 37.5 L30 34.4 L25.1 37.5 L26.5 31.8 L22 28 L27.8 27.6 Z" fill="#FFFFFF"/>
+  <text x="54" y="30" class="font-semi" font-size="13.5" fill="#FFFFFF">Fraud Early Warning</text>
+  <circle cx="58" cy="43" r="3.5" fill="#10B981"/>
+  <text x="66" y="47" class="font-ui" font-size="10.5" fill="#94A3B8">Risk &amp; AML · Q3 2026</text>
+  <line x1="14" y1="64" x2="194" y2="64" stroke="#273040" stroke-width="1"/>
+  <text x="16" y="84" class="font-semi" font-size="9.5" fill="#64748B" letter-spacing="0.8">WORKBOOK PAGES</text>
+
+  <!-- Optimal Policy Callout Card in Sidebar -->
+  <rect x="12" y="356" width="184" height="110" rx="8" fill="#0F131A" stroke="#273040" stroke-width="1"/>
+  <rect x="12" y="356" width="184" height="3" rx="1.5" fill="#C8102E"/>
+  <text x="22" y="378" class="font-semi" font-size="10" fill="#FCA5A5" letter-spacing="0.5">OPTIMAL POLICY (SSOT)</text>
+  <text x="22" y="399" class="font-semi" font-size="13" fill="#FFFFFF">Score ≥ 60 · 3d</text>
+  <text x="22" y="418" class="font-ui" font-size="10.5" fill="#CBD5E1">100% Acct Recall · 0% FPR</text>
+  <text x="22" y="435" class="font-ui" font-size="10.5" fill="#34D399">$735.0K saved · 2.3 FTE</text>
+  <text x="22" y="452" class="font-ui" font-size="10" fill="#94A3B8">Net loss: 64.5 bps</text>
+
+  <!-- Star Schema Footer -->
+  <line x1="14" y1="922" x2="194" y2="922" stroke="#273040" stroke-width="1"/>
+  <rect x="14" y="932" width="180" height="128" rx="8" fill="#11151C" stroke="#273040" stroke-width="1"/>
+  <text x="24" y="952" class="font-semi" font-size="11" fill="#E2E8F0">Star Schema Coverage</text>
+  <rect x="148" y="940" width="38" height="16" rx="4" fill="#C8102E"/>
+  <text x="155" y="951.5" class="font-semi" font-size="9.5" fill="#FFFFFF">Q3 26</text>
+  <text x="24" y="974" class="font-ui" font-size="10.5" fill="#94A3B8">fact_tx: 62,499 · 92d</text>
+  <text x="24" y="994" class="font-ui" font-size="10.5" fill="#94A3B8">dim_cust / acc: 1,000</text>
+  <text x="24" y="1014" class="font-ui" font-size="10.5" fill="#94A3B8">dim_dev / merch: 1,050 / 15</text>
+  <text x="24" y="1034" class="font-ui" font-size="10.5" fill="#FCA5A5">alerts: 184 · 61 incidents</text>
+
+  <!-- Top Header Bar -->
+  <rect x="208" y="0" width="1712" height="80" fill="#161B24"/>
+  <rect x="208" y="77" width="1712" height="3" fill="#C8102E"/>
+  <text x="232" y="48" class="font-semi" font-size="21" fill="#FFFFFF">Investigate</text>
+  <rect x="450" y="14" width="872" height="52" rx="8" fill="#202633" stroke="#313A4D" stroke-width="1"/>
+  <text x="1336" y="18" class="font-ui" font-size="10.5" fill="#94A3B8">State (AU)</text>
+  <text x="1480" y="18" class="font-ui" font-size="10.5" fill="#94A3B8">Segment</text>
+  <rect x="1632" y="14" width="272" height="52" rx="8" fill="#2A161B" stroke="#C8102E" stroke-width="1.2"/>
+  <text x="1644" y="29" class="font-semi" font-size="9.5" fill="#FCA5A5">FRONTLINE POLICY LOCKED</text>
+
+  <rect x="228" y="92" width="420" height="84" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="242" y="112" class="font-semi" font-size="11.5" fill="#475569">Filter by risk tier</text>
+  <rect x="664" y="92" width="680" height="84" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="678" y="112" class="font-semi" font-size="11.5" fill="#475569">Filter by payment channel</text>
+  <rect x="1360" y="92" width="540" height="84" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1361" y="93" width="259" height="3.5" rx="2" fill="#1E2229"/>
+  <rect x="1621" y="93" width="278" height="3.5" rx="2" fill="#C8102E"/>
+  <line x1="1620" y1="102" x2="1620" y2="166" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1374" y="112" class="font-semi" font-size="11.5" fill="#475569">Matching alerts in queue</text>
+  <text x="1634" y="112" class="font-semi" font-size="11.5" fill="#475569">Open fraud exposure ($ AUD)</text>
+  <rect x="228" y="192" width="1044" height="868" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="244" y="218" class="font-semi" font-size="15" fill="#1E2229">Priority alert queue (complete dataset at active policy)</text>
+  <text x="244" y="236" class="font-ui" font-size="11.5" fill="#64748B">Includes Account ID, Linked Account Alert Count &amp; compact Rule Codes · Click row for AUSTRAC SMR dossier</text>
+  <rect x="1138" y="206" width="118" height="22" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="1148" y="220.5" class="font-semi" font-size="10" fill="#991B1B">FRONTLINE TRIAGE</text>
+  <rect x="1288" y="192" width="612" height="200" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1288" y="198" width="4" height="188" rx="2" fill="#C8102E"/>
+  <text x="1308" y="218" class="font-semi" font-size="15" fill="#1E2229">Evidence for suspicious matter report (AUSTRAC SMR)</text>
+  <text x="1308" y="236" class="font-ui" font-size="11.5" fill="#64748B">Account, BSB, risk tier, channel, and triggered fraud rule indicators</text>
+  <rect x="1288" y="404" width="194" height="104" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1289" y="405" width="192" height="3.5" rx="2" fill="#1E2229"/>
+  <text x="1304" y="426" class="font-semi" font-size="12" fill="#475569">Device</text>
+  <rect x="1497" y="404" width="194" height="104" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1498" y="405" width="192" height="3.5" rx="2" fill="#C8102E"/>
+  <text x="1513" y="426" class="font-semi" font-size="12" fill="#475569">Security posture</text>
+  <rect x="1706" y="404" width="194" height="104" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1707" y="405" width="192" height="3.5" rx="2" fill="#0D9488"/>
+  <text x="1722" y="426" class="font-semi" font-size="12" fill="#475569">Location</text>
+  <rect x="1288" y="520" width="612" height="384" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="1304" y="546" class="font-semi" font-size="15" fill="#1E2229">Spending anomaly benchmark</text>
+  <text x="1304" y="564" class="font-ui" font-size="11.5" fill="#64748B">Baseline: this account&#x27;s legitimate activity across Q3 2026 (92 days)</text>
+  <rect x="1288" y="916" width="612" height="144" rx="10" fill="#FFFFFF" stroke="#D5DDE7" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1288" y="922" width="4" height="132" rx="2" fill="#C8102E"/>
+  <text x="1308" y="942" class="font-semi" font-size="15" fill="#1E2229">Flagged amount vs account baseline</text>
+  <text x="1308" y="960" class="font-ui" font-size="11.5" fill="#64748B">Multiple of flagged transaction amount over Q3 legitimate average</text>
+</svg>

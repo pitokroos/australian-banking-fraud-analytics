@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "nab_fraud_early_warning"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1017aef6-8313-45c1-8ef3-26d7653f9b03"
+  }
+}

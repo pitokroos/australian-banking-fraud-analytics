@@ -1,0 +1,58 @@
+table dim_merchant
+	lineageTag: 2479af94-6342-4291-90e7-93c650875e6c
+
+	column merchant_id
+		dataType: string
+		lineageTag: a407a37a-b4c6-4b9d-847d-904c8efb1be7
+		summarizeBy: none
+		sourceColumn: merchant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column merchant_name
+		dataType: string
+		lineageTag: 0f7871d7-dc1b-4403-b3a7-6f5aa4560ff4
+		summarizeBy: none
+		sourceColumn: merchant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 38382db7-2344-4ef0-9f4f-715ed6740310
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_level
+		dataType: string
+		lineageTag: c0d32fac-5fe7-44d8-bf62-89c5f2ae69fd
+		summarizeBy: none
+		sourceColumn: risk_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_code
+		dataType: string
+		lineageTag: 9fefde65-db50-4d27-9ea0-9e9d2b56a2bb
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_merchant = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\ThisPC\Downloads\australian-banking-fraud-analytics\data\processed\dim_merchant.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"merchant_id", type text}, {"merchant_name", type text}, {"category", type text}, {"risk_level", type text}, {"country_code", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

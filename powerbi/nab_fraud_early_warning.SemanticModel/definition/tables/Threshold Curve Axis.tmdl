@@ -1,0 +1,14 @@
+/// Disconnected axis for the Page 1 threshold trade-off curve
+table 'Threshold Curve Axis'
+	lineageTag: 13dd2a8a-7c0d-4f65-be44-0be83d549698
+
+	column Threshold
+		lineageTag: 2d810f2e-1b37-4dd2-8bf5-e7d87ba1721e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Threshold]
+
+	partition 'Threshold Curve Axis' = calculated
+		mode: import
+		source = DATATABLE ( "Threshold", INTEGER, { { 25 }, { 45 }, { 60 }, { 75 }, { 85 } } )
+

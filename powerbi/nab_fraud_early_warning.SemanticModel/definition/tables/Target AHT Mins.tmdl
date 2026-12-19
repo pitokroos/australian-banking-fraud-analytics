@@ -1,0 +1,12 @@
+table 'Target AHT Mins'
+	lineageTag: 254ae15c-0c94-4faa-b06a-70a34c818a35
+
+	column 'Target AHT Mins'
+		lineageTag: 0dda4566-5ccc-4858-ad0b-11405249d522
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Target AHT Mins' = calculated
+		mode: import
+		source = GENERATESERIES ( 30, 120, 5 )
+

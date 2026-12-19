@@ -1,0 +1,196 @@
+table fact_fraud_alerts
+	lineageTag: 43f0a053-094b-43c1-a695-4bb64affe7a4
+
+	column alert_id
+		dataType: string
+		lineageTag: c7009a9d-9263-438c-9892-a0843cfb6d25
+		summarizeBy: none
+		sourceColumn: alert_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_id
+		dataType: string
+		lineageTag: cc54c422-1684-44dd-b1a7-aeae8350193a
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: string
+		lineageTag: dceb8b53-1ddb-4579-902b-3b676df1383e
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 09a401d6-5282-43c6-b44b-4cb33849bdcb
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column alert_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b2359e29-cb02-449e-a388-8267d6e1b097
+		summarizeBy: none
+		sourceColumn: alert_time
+
+		variation Variation
+			isDefault
+			relationship: 33be7dac-3007-4d38-894e-0e2b9f6fe6b8
+			defaultHierarchy: LocalDateTable_95ea7ccb-a846-4092-b5d1-f04d8b8ac00f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: e713f2e1-a497-48b3-a030-b9e80830030b
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column channel
+		dataType: string
+		lineageTag: 3b1cef6b-224d-4c67-82fc-9d9d33c6964c
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_score
+		dataType: int64
+		formatString: 0
+		lineageTag: baa9bf98-329f-48e5-84b5-5425cae608f5
+		summarizeBy: sum
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_tier
+		dataType: string
+		lineageTag: a25eadbf-2318-4486-b0c5-2662de01b28b
+		summarizeBy: none
+		sourceColumn: risk_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column triggered_rules
+		dataType: string
+		lineageTag: c615dd6f-9292-46c3-90d7-e3ca46923d4a
+		summarizeBy: none
+		sourceColumn: triggered_rules
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 471bd1e7-807d-4301-99b9-ddf7298b2ecd
+		summarizeBy: sum
+		sourceColumn: rule_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column investigation_status
+		dataType: string
+		lineageTag: c16e0595-13ec-453f-80bf-bceebcabbc56
+		summarizeBy: none
+		sourceColumn: investigation_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column assigned_queue
+		dataType: string
+		lineageTag: a5ddf16a-3cd2-4e40-8b28-8bc8a01591ed
+		summarizeBy: none
+		sourceColumn: assigned_queue
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_target_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: b2864536-6622-4816-a58f-d767dc3db706
+		summarizeBy: sum
+		sourceColumn: sla_target_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_handling_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 8347df16-eac9-4f8b-89ed-ef8c64b8217d
+		summarizeBy: sum
+		sourceColumn: actual_handling_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_breach_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 18e1720a-778f-4f42-8c0a-a58e317b6040
+		summarizeBy: sum
+		sourceColumn: sla_breach_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_confirmed_fraud
+		dataType: int64
+		formatString: 0
+		lineageTag: 09cd73db-f37c-4fcb-94d8-ebcfaaaf21a7
+		summarizeBy: sum
+		sourceColumn: is_confirmed_fraud
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_fraud_scenario
+		dataType: string
+		lineageTag: 8e888b6b-2cc5-4e67-9515-655f78c67806
+		summarizeBy: none
+		sourceColumn: actual_fraud_scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alert Hour' = HOUR ( fact_fraud_alerts[alert_time] )
+		dataType: int64
+		formatString: 0
+		lineageTag: cdd3774e-8b35-49f1-85b0-ceb2533d1f8f
+		summarizeBy: none
+
+	column 'Rule Codes' =
+			VAR _R = fact_fraud_alerts[triggered_rules]
+			VAR _Raw =
+				IF ( CONTAINSSTRING ( _R, "R01" ), "R01 " )
+					& IF ( CONTAINSSTRING ( _R, "R02" ), "R02 " )
+					& IF ( CONTAINSSTRING ( _R, "R03" ), "R03 " )
+					& IF ( CONTAINSSTRING ( _R, "R04" ), "R04 " )
+					& IF ( CONTAINSSTRING ( _R, "R05" ), "R05 " )
+					& IF ( CONTAINSSTRING ( _R, "R06" ), "R06 " )
+					& IF ( CONTAINSSTRING ( _R, "R07" ), "R07 " )
+					& IF ( CONTAINSSTRING ( _R, "R08" ), "R08 " )
+			RETURN
+				SUBSTITUTE ( TRIM ( _Raw ), " ", "·" )
+		dataType: string
+		lineageTag: 7b4f8c9a-3e21-4d8a-9c5e-1a2b3c4d5e6f
+		summarizeBy: none
+
+	partition fact_fraud_alerts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\ThisPC\Downloads\australian-banking-fraud-analytics\data\processed\fact_fraud_alerts.csv"),[Delimiter=",", Columns=18, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"alert_id", type text}, {"transaction_id", type text}, {"account_id", type text}, {"customer_id", type text}, {"alert_time", type datetime}, {"amount", type number}, {"channel", type text}, {"risk_score", Int64.Type}, {"risk_tier", type text}, {"triggered_rules", type text}, {"rule_count", Int64.Type}, {"investigation_status", type text}, {"assigned_queue", type text}, {"sla_target_minutes", Int64.Type}, {"actual_handling_minutes", Int64.Type}, {"sla_breach_flag", Int64.Type}, {"is_confirmed_fraud", Int64.Type}, {"actual_fraud_scenario", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

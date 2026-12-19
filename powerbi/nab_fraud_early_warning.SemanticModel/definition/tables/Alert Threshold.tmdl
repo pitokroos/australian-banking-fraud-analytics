@@ -1,0 +1,15 @@
+table 'Alert Threshold'
+	lineageTag: f4c27d79-254e-428a-8f80-6313c73d0f02
+
+	column 'Alert Threshold'
+		formatString: 0
+		lineageTag: 170fe3e6-ee49-473f-829b-bc591e71bde3
+		summarizeBy: sum
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Alert Threshold' = calculated
+		mode: import
+		source = { 25, 45, 60, 75, 85 }
+

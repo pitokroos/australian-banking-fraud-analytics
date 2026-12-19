@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_account","dim_customer","dim_date","dim_device","dim_merchant","fact_fraud_alerts","fact_transactions"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table dim_account
+ref table DateTableTemplate_15199029-050f-44bc-979d-70f2c7a65f82
+ref table LocalDateTable_aba4dde9-d4e6-4154-b6f6-bda2534807be
+ref table dim_customer
+ref table dim_date
+ref table LocalDateTable_0e022cad-194b-40b4-a66e-6736716e9b37
+ref table dim_device
+ref table dim_merchant
+ref table fact_fraud_alerts
+ref table LocalDateTable_95ea7ccb-a846-4092-b5d1-f04d8b8ac00f
+ref table fact_transactions
+ref table LocalDateTable_bd533900-4857-4497-a835-2c58b3372400
+ref table '_Key Measures'
+ref table 'Target Recovery Days'
+ref table 'Target AHT Mins'
+ref table 'Alert Threshold'
+ref table 'Threshold Curve Axis'
+
+ref cultureInfo en-US
+
