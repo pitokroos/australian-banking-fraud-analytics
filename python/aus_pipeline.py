@@ -892,7 +892,7 @@ try:
             CASE WHEN f.flag_r06_austrac_structuring = 1 THEN 'R06:AUSTRAC_Structuring' END,
             CASE WHEN f.flag_r07_rapid_fund_movement = 1 THEN 'R07:Rapid_Mule_Movement' END,
             CASE WHEN f.flag_r08_high_risk_merchant = 1 THEN 'R08:High_Risk_Merchant' END
-        ], x -> x IS NOT NULL), ' | ') AS triggered_rules
+        ], lambda x: x IS NOT NULL), ' | ') AS triggered_rules
     FROM cte_rule_flags f;
     """
 
