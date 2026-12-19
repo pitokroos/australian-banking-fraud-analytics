@@ -1,0 +1,60 @@
+name: Fraud Analytics CI — Lint, Pipeline Audit & Security Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-verify-pipeline:
+    name: Flake8 Lint, Star Schema ETL & Security Self-Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies and flake8
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt flake8
+
+      - name: Strict Flake8 lint on security query service and test suite
+        run: flake8 python/secure_query_service.py tests/test_pipeline_security_and_quality.py
+
+      - name: Advisory Flake8 audit on legacy notebook-exported pipeline
+        run: flake8 --statistics --exit-zero python/aus_pipeline.py
+
+      - name: Run deterministic Star Schema & SQL Risk Scoring pipeline
+        run: python python/aus_pipeline.py
+
+      - name: Run Goal 2 PII masking & SQL injection security self-test
+        run: python python/secure_query_service.py --self-test
+
+      - name: Run automated data quality, RBAC & policy reconciliation tests
+        run: python -m unittest discover -s tests -v
+
+  docker-smoke-test:
+    name: Docker Container Reproducibility Smoke Test
+    runs-on: ubuntu-latest
+    needs: lint-and-verify-pipeline
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build non-root Docker image
+        run: docker build -t aus-fraud-analytics:ci .
+
+      - name: Execute containerized pipeline and verify exit status
+        run: docker run --rm aus-fraud-analytics:ci

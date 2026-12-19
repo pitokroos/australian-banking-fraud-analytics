@@ -1,0 +1,13 @@
+# Exclude local secrets, virtual environments, and large binary artifacts
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+data/warehouse.duckdb
+data/raw/
+data/processed/
+powerbi/*.pbix
+powerbi/*.html
